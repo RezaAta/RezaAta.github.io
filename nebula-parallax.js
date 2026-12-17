@@ -12,7 +12,7 @@
     {file:'nebula-mid.webp', depth:.34},
     {file:'nebula-near.webp', depth:.48}
   ];
-  let width=1,height=1,dpr=1,raf=0,ready=false,px=0,py=0;
+  let width=1,height=1,dpr=1,raf=0,ready=false;
   let seed=21771;
   function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
   const stars=[];
@@ -48,8 +48,8 @@
     raf=0;if(!ready||document.hidden)return;
     const maxScroll=Math.max(1,document.documentElement.scrollHeight-height);
     const progress=reduced.matches ? .5 :Math.max(0,Math.min(1,window.scrollY/maxScroll));
-    const travel=(progress-.5)*1600+(reduced.matches?0:py*55);
-    const axis=reduced.matches?0:px*100;
+    const travel=(progress-.5)*1600;
+    const axis=0;
     const worldPerCss=Math.min(1700/width,1500/height);
     const viewW=width*worldPerCss,viewH=height*worldPerCss;
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
@@ -79,7 +79,7 @@
     resize();ready=true;draw();document.body.classList.add('cosmic-ready');
     window.addEventListener('scroll',schedule,{passive:true});
     window.addEventListener('resize',resize,{passive:true});
-    window.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType!=='mouse')return;px=e.clientX/width*2-1;py=e.clientY/height*2-1;schedule();},{passive:true});
+
     document.addEventListener('visibilitychange',schedule);
     reduced.addEventListener?.('change',schedule);
     if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
